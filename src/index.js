@@ -46,10 +46,10 @@ export async function investigate({ request = null, command = null, startWith = 
       if (!command && result.verdict === 'breaks' && !await alive(request.url)) Object.assign(result, { verdict: 'dies', fine: false });
       base.days.push(result); onDay(day, result);
       if (!command && result.verdict === 'waits') await ai.rest(day.key === 'silent' ? 300 : 2600);
-      if (result.verdict === 'dies') { if (startWith) { kill(app); await wake(); } else { gone = true; for (let i = 0; i < 20 && gone; i++) { await rest(500); gone = (await ask(request, { patience: 3000 })).end === 'refused'; } if (gone) break; } }
+      if (result.verdict === 'dies') { if (startWith) { await kill(app); await wake(); } else { gone = true; for (let i = 0; i < 20 && gone; i++) { await rest(500); gone = (await ask(request, { patience: 3000 })).end === 'refused'; } if (gone) break; } }
     }
     if (!command && !gone) { onStep('after'); const { seen, calls } = await once('fine', { patience: Math.max(patience, 60000) }); base.after = { well: seen.end === 'end' && seen.status < 400 && calls.length > 0 && reached(words(seen.text)) >= reached(base.good.words), status: seen.status, end: seen.end, calls: calls.length }; }
     const bad = base.days.filter((day) => day.fine === false), weak = base.days.filter((day) => day.fine !== false && (day.leak || day.calls > 4 || day.ms > 12000));
     return { ...base, gone, verdict: bad.length || (base.after && !base.after.well) || base.days.some(({ leak }) => ['key', 'code'].includes(leak)) ? 'fails' : weak.length ? 'nearly' : 'holds' };
-  } finally { if (app) kill(app); await ai.close(); }
+  } finally { if (app) await kill(app); await ai.close(); }
 }

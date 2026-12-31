@@ -13,10 +13,12 @@ export function surroundings(url, env = process.env) {
 }
 
 const own = process.platform !== 'win32';
-/** The whole family: a shell starts npm, npm starts node. All of them have to go. */
+/** The whole family: a shell starts npm, npm starts node. All of them have to go. It ends when they are gone. */
 export function kill(child) {
-  if (child.exitCode !== null || child.signalCode !== null) return;
-  if (own) { try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); } } else spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' });
+  if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
+  const gone = new Promise((done) => { child.once('exit', done); setTimeout(done, 5000).unref(); });
+  if (own) { try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); } return gone; }
+  const killer = spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' }); return Promise.all([gone, new Promise((done) => { killer.on('close', done); killer.on('error', done); })]);
 }
 export const start = (command, options) => spawn(command, { shell: true, detached: own, stdio: ['ignore', 'pipe', 'pipe'], ...options });
 
