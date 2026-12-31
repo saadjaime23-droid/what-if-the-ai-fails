@@ -41,3 +41,6 @@ export async function ready(url, child, patience = 60000) {
   }
   return false;
 }
+
+/** Is there still somebody at that port? */
+export const alive = (url) => new Promise((done) => { const { hostname, port, protocol } = new URL(url); setTimeout(() => { const socket = net.connect({ host: hostname.replace(/^\[|\]$/g, ''), port: Number(port) || (protocol === 'https:' ? 443 : 80) }); socket.setTimeout(2000, () => { socket.destroy(); done(true); }); socket.on('connect', () => { socket.destroy(); done(true); }); socket.on('error', () => done(false)); }, 200); });

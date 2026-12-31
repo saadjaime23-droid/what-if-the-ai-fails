@@ -1,18 +1,18 @@
 import { ChatOpenAI } from '@langchain/openai';
 
-const PATIENCE = 20_000;
-const ai = new ChatOpenAI({ model: 'gpt-5-mini', timeout: PATIENCE, maxRetries: 1 }); // It never answers. It is down: without maxRetries it asks 7 times.
+const PATIENCE = 12_000; // For each silence. A model that thinks for long needs more.
+const ai = new ChatOpenAI({ model: 'gpt-6.1-terra', timeout: PATIENCE, maxRetries: 1 }); // It never answers. It is down: without maxRetries it asks 7 times.
 
 /** show(text) gets the words. signal is the one of the request: request.signal, or an AbortController that you abort when the page closes. */
 export async function answer(messages, show, signal, model = ai) {
   const silence = new AbortController();
   let alarm = setTimeout(() => silence.abort(), 3 * PATIENCE), why = null, text = '';
   try {
-    const stream = await model.stream(messages, { signal: AbortSignal.any([signal, silence.signal]) }); // The person leaves.
+    const stream = await model.stream(messages, { signal: AbortSignal.any([signal, silence.signal].filter(Boolean)) }); // The person leaves.
     for await (const piece of stream) {
       clearTimeout(alarm);
       alarm = setTimeout(() => silence.abort(), PATIENCE); // It stops in the middle.
-      show(piece.text);
+      if (piece.text) show(piece.text);
       text += piece.text;
       why = piece.response_metadata?.finish_reason ?? why;
     }

@@ -4,7 +4,7 @@ const PATIENCE = 700;
 async function answer(message, show, person, again = 1) {
   const silence = new AbortController(); let alarm = setTimeout(() => silence.abort(), PATIENCE), why = null, text = '';
   try {
-    const reply = await fetch(`${process.env.OPENAI_BASE_URL}/chat/completions`, { method: 'POST', signal: AbortSignal.any([person, silence.signal]), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gpt-5-mini', stream: true, messages: [{ role: 'user', content: message }] }) });
+    const reply = await fetch(`${process.env.OPENAI_BASE_URL}/chat/completions`, { method: 'POST', signal: AbortSignal.any([person, silence.signal]), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gpt-6.1-terra', stream: true, messages: [{ role: 'user', content: message }] }) });
     if (reply.status === 429 && again) { await reply.arrayBuffer(); await new Promise((done) => setTimeout(done, 50)); return answer(message, show, person, 0); }
     if (!reply.ok) throw new Error(`status ${reply.status}`);
     let rest = '';

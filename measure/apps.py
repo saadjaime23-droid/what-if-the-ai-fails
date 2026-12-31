@@ -11,14 +11,14 @@ MESSAGES = [{"role": "user", "content": ASK}]
 async def openai():
     from openai import AsyncOpenAI
 
-    async for piece in await AsyncOpenAI().chat.completions.create(model="gpt-5-mini", stream=True, messages=MESSAGES):
+    async for piece in await AsyncOpenAI().chat.completions.create(model="gpt-6.1-terra", stream=True, messages=MESSAGES):
         yield piece.choices[0].delta.content or "" if piece.choices else ""
 
 
 async def openai_responses():
     from openai import AsyncOpenAI
 
-    async for event in await AsyncOpenAI().responses.create(model="gpt-5-mini", stream=True, input=ASK):
+    async for event in await AsyncOpenAI().responses.create(model="gpt-6.1-terra", stream=True, input=ASK):
         if event.type == "response.output_text.delta":
             yield event.delta
 
@@ -34,7 +34,7 @@ async def anthropic():
 async def langchain():
     from langchain_openai import ChatOpenAI
 
-    async for piece in ChatOpenAI(model="gpt-5-mini").astream(ASK):
+    async for piece in ChatOpenAI(model="gpt-6.1-terra").astream(ASK):
         yield piece.text
 
 
@@ -42,7 +42,7 @@ async def google():
     from google import genai
 
     client = genai.Client()
-    async for piece in await client.aio.models.generate_content_stream(model="gemini-3-flash", contents=ASK):
+    async for piece in await client.aio.models.generate_content_stream(model="gemini-3.8-flash", contents=ASK):
         yield piece.text or ""
 
 
@@ -56,7 +56,7 @@ async def ollama():
 async def litellm():
     import litellm
 
-    async for piece in await litellm.acompletion(model="openai/gpt-5-mini", stream=True, messages=MESSAGES):
+    async for piece in await litellm.acompletion(model="openai/gpt-6.1-terra", stream=True, messages=MESSAGES):
         yield piece.choices[0].delta.content or ""
 
 

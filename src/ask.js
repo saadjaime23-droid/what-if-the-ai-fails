@@ -12,7 +12,7 @@ export function ask({ url, method = 'POST', headers = {}, body = null }, { patie
     const names = new Set(Object.keys(headers).map((name) => name.toLowerCase()));
     const request = (target.protocol === 'https:' ? https : http).request(target, { method, agent: false, headers: { Accept: '*/*', ...(body !== null && !names.has('content-type') && { 'Content-Type': 'application/json' }), ...(body !== null && { 'Content-Length': Buffer.byteLength(body) }), ...headers } }, (response) => {
       answer = response; Object.assign(seen, { status: response.statusCode, headers: response.headers });
-      response.on('data', (piece) => { seen.first ??= performance.now() - start; pieces.push(piece); if (leave?.(Buffer.concat(pieces).toString('utf8'))) finish('left'); });
+      response.on('data', (piece) => { seen.first ??= performance.now() - start; pieces.push(piece); if (leave?.(decode(Buffer.concat(pieces), response.headers['content-encoding']))) finish('left'); });
       response.on('end', () => finish(response.complete ? 'end' : 'broken')); response.on('error', (error) => finish('broken', error)); response.on('close', () => finish('broken'));
     });
     request.on('error', (error) => finish(seen.status === null ? 'refused' : 'broken', error));

@@ -20,7 +20,8 @@ test('what reached the person', () => {
   assert.equal(on({ status: 500, text: '{"error":"Something went wrong"}' }).verdict, 'says');
   assert.equal(on({ text: '{"answer":"Sorry, I cannot answer now."}' }, { good: { ...good, text: JSON.stringify({ answer: TEXT }) } }).verdict, 'says');
   assert.equal(on({ text: '{"answer":null}' }, { good: { ...good, text: JSON.stringify({ answer: TEXT }) } }).verdict, 'blank');
-  assert.equal(on({}, { calls: [] }).verdict, 'nobody');
+  assert.equal(on({}, { calls: [] }).verdict, 'nobody'); assert.equal(on({ end: 'refused', status: null }, { calls: [] }).verdict, 'dies');
+  const other = on({ text: '{"answer":"Done processing request"}' }, { good: { ...good, text: JSON.stringify({ answer: TEXT }) } }); assert.equal(other.verdict, 'other'); assert.equal(other.fine, null); assert.match(tell(other), /Done processing request/);
 });
 test('a hint is not a sentence', () => {
   const whole = { ...good, text: sse(TEXT, { finish: 'stop' }) };
@@ -37,6 +38,7 @@ test('secrets that reach the person', () => {
   assert.equal(on({ status: 500, text: 'Incorrect API key provided: sk-proj-****YOURKEY. (organization org-YOURACCOUNT)' }).leak, 'key');
   assert.equal(on({ status: 500, text: 'Overloaded (organization org-YOURACCOUNT)' }).leak, 'provider');
   assert.equal(on({ status: 500, text: 'Error: x\n    at answer (/app/server.js:10:5)' }).leak, 'code');
+  assert.equal(on({ status: 500, text: JSON.stringify({ stack: 'Error: x\n    at answer (/app/server.js:10:5)' }) }).leak, 'code'); assert.equal(on({ status: 500, text: JSON.stringify({ detail: 'Traceback (most recent call last):\n  File "/app/main.py", line 3' }) }).leak, 'code');
   assert.equal(on({ status: 500, text: '{"error":"Try again"}' }).leak, null);
   assert.equal(judge({ day: 'key', good, calls: [call()], command: true, seen: { code: 1, end: 'end', text: 'org-YOURACCOUNT', ms: 1 } }).leak, null);
 });
@@ -47,6 +49,7 @@ test('a program says it with its code', () => {
 test('the person leaves', () => {
   const leave = (left, sent) => on({ end: 'left' }, { day: 'leaves', calls: [{ ...call(), left, sent }] }).verdict;
   assert.equal(leave(600, 6), 'stops'); assert.equal(leave(null, 70), 'keeps');
+  assert.equal(on({ end: 'left' }, { day: 'leaves', calls: [{ ...call(), left: null, sent: 70 }, { ...call(), left: 600, sent: 6 }] }).verdict, 'stops', 'the call that was open'); assert.equal(on({ end: 'end', status: 502 }, { day: 'leaves', calls: [{ ...call(), left: 600, sent: 0 }] }).verdict, 'early');
 });
 test('who asks, and how much they insist', () => {
   assert.equal(whoIs(call({ 'user-agent': 'OpenAI/JS 7.83.0' })).cure, 'openai.js');

@@ -1,6 +1,6 @@
 {
   "name": "what-if-the-ai-fails",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "What do people see when the AI behind your app fails? Takes its place, breaks in 16 ways, and shows who is left waiting, who reads half an answer, and how to fix it.",
   "type": "module",
   "main": "src/index.js",

@@ -5,67 +5,67 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 1.1
+    "seconds": 1
    },
    "overloaded": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.6
+    "seconds": 1.4
    },
    "money": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.9
+    "seconds": 0.7
    },
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 1.1
+    "seconds": 0.8
    },
    "page": {
     "does": "says",
     "calls": 3,
-    "seconds": 2.6
+    "seconds": 1.9
    },
    "gone": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.9
+    "seconds": 1.8
    },
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 1.3
+    "seconds": 1
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 1.3
+    "seconds": 1
    },
    "inside": {
     "does": "says",
     "calls": 1,
-    "seconds": 1.1
+    "seconds": 0.6
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 1.3
+    "seconds": 1.1
    },
    "refuses": {
     "does": "blank",
     "calls": 1,
-    "seconds": 1
+    "seconds": 0.6
    },
    "empty": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0.6
    },
    "long": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0.3
    },
    "leaves": {
     "does": "keeps",
@@ -106,7 +106,7 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 0
+    "seconds": 1.5
    },
    "overloaded": {
     "does": "says",
@@ -121,7 +121,7 @@
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0
+    "seconds": 0.1
    },
    "page": {
     "does": "says",
@@ -222,52 +222,52 @@
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.1
+    "seconds": 0
    },
    "page": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0
    },
    "gone": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0.2
    },
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 1.1
+    "seconds": 0.9
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.7
+    "seconds": 0.8
    },
    "inside": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.8
+    "seconds": 0.4
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 0.6
+    "seconds": 0.5
    },
    "refuses": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0.3
    },
    "empty": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.4
+    "seconds": 0.3
    },
    "long": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.7
+    "seconds": 0.4
    },
    "leaves": {
     "does": "keeps",
@@ -333,7 +333,7 @@
    "gone": {
     "does": "says",
     "calls": 2,
-    "seconds": 1.1
+    "seconds": 4
    },
    "cut": {
     "does": "half",
@@ -409,32 +409,32 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 2.4
+    "seconds": 1.5
    },
    "overloaded": {
     "does": "says",
     "calls": 7,
-    "seconds": 111
+    "seconds": 86
    },
    "money": {
     "does": "says",
     "calls": 1,
-    "seconds": 1
+    "seconds": 0.1
    },
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.8
+    "seconds": 0
    },
    "page": {
     "does": "says",
     "calls": 7,
-    "seconds": 86
+    "seconds": 82
    },
    "gone": {
     "does": "says",
     "calls": 7,
-    "seconds": 77
+    "seconds": 78
    },
    "cut": {
     "does": "half",
@@ -510,27 +510,27 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 1.6
+    "seconds": 1.8
    },
    "overloaded": {
     "does": "says",
     "calls": 3,
-    "seconds": 0
+    "seconds": 0.2
    },
    "money": {
     "does": "says",
     "calls": 3,
-    "seconds": 0.8
+    "seconds": 0.3
    },
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.3
+    "seconds": 0.7
    },
    "page": {
     "does": "says",
     "calls": 3,
-    "seconds": 0
+    "seconds": 0.4
    },
    "gone": {
     "does": "says",
@@ -611,7 +611,7 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 0
+    "seconds": 0.1
    },
    "overloaded": {
     "does": "says",
@@ -687,6 +687,23 @@
     "calls": 1,
     "seconds": 621
    }
+  },
+  "cured": {
+   "busy": "recovers",
+   "overloaded": "says",
+   "money": "says",
+   "key": "says",
+   "page": "says",
+   "gone": "says",
+   "cut": "says",
+   "snaps": "says",
+   "inside": "says",
+   "limit": "says",
+   "refuses": "says",
+   "empty": "says",
+   "long": "says",
+   "silent": "says",
+   "stalls": "says"
   }
  },
  "ollama-js": {
@@ -715,37 +732,37 @@
    "cut": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.4
+    "seconds": 0
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.4
+    "seconds": 0.1
    },
    "inside": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0.3
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 0.5
+    "seconds": 0.4
    },
    "refuses": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.1
+    "seconds": 0
    },
    "empty": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.2
+    "seconds": 0
    },
    "long": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.1
+    "seconds": 0
    },
    "leaves": {
     "does": "keeps",
@@ -873,57 +890,57 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 1.1
+    "seconds": 1
    },
    "overloaded": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.5
+    "seconds": 1.1
    },
    "money": {
     "does": "says",
     "calls": 3,
-    "seconds": 2.1
+    "seconds": 1.8
    },
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.7
+    "seconds": 0.5
    },
    "page": {
     "does": "says",
     "calls": 3,
-    "seconds": 2.2
+    "seconds": 1.8
    },
    "gone": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.8
+    "seconds": 1.5
    },
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 0.7
+    "seconds": 0.6
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 1
+    "seconds": 0.8
    },
    "inside": {
     "does": "says",
     "calls": 1,
-    "seconds": 1
+    "seconds": 0.6
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 0.9
+    "seconds": 0.7
    },
    "refuses": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.4
+    "seconds": 0.3
    },
    "empty": {
     "does": "blank",
@@ -974,57 +991,57 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 1.4
+    "seconds": 2.6
    },
    "overloaded": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.6
+    "seconds": 2.4
    },
    "money": {
     "does": "says",
     "calls": 3,
-    "seconds": 0.7
+    "seconds": 2.3
    },
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0
+    "seconds": 0.1
    },
    "page": {
     "does": "says",
     "calls": 3,
-    "seconds": 0.8
+    "seconds": 1.6
    },
    "gone": {
     "does": "says",
     "calls": 3,
-    "seconds": 2.2
+    "seconds": 1.1
    },
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 0.2
+    "seconds": 1.2
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 0
+    "seconds": 1.7
    },
    "inside": {
     "does": "says",
     "calls": 1,
-    "seconds": 0
+    "seconds": 0.9
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 0
+    "seconds": 0.6
    },
    "refuses": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0
+    "seconds": 0.3
    },
    "empty": {
     "does": "blank",
@@ -1075,57 +1092,57 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 1.1
+    "seconds": 1
    },
    "overloaded": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.5
+    "seconds": 1.2
    },
    "money": {
     "does": "says",
     "calls": 3,
-    "seconds": 2.3
+    "seconds": 1.8
    },
    "key": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.6
+    "seconds": 0.4
    },
    "page": {
     "does": "says",
     "calls": 3,
-    "seconds": 2
+    "seconds": 1.8
    },
    "gone": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.6
+    "seconds": 1.4
    },
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 1
+    "seconds": 0.6
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 1.1
+    "seconds": 0.8
    },
    "inside": {
     "does": "says",
     "calls": 1,
-    "seconds": 1
+    "seconds": 0.7
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 0.8
+    "seconds": 0.6
    },
    "refuses": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.4
+    "seconds": 0.2
    },
    "empty": {
     "does": "blank",
@@ -1135,7 +1152,7 @@
    "long": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.3
+    "seconds": 0.4
    },
    "leaves": {
     "does": "keeps",
@@ -1176,17 +1193,17 @@
    "busy": {
     "does": "recovers",
     "calls": 2,
-    "seconds": 2.1
+    "seconds": 1.5
    },
    "overloaded": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.8
+    "seconds": 1.9
    },
    "money": {
     "does": "says",
     "calls": 3,
-    "seconds": 0.2
+    "seconds": 1.2
    },
    "key": {
     "does": "says",
@@ -1196,17 +1213,17 @@
    "page": {
     "does": "says",
     "calls": 3,
-    "seconds": 0.4
+    "seconds": 0.2
    },
    "gone": {
     "does": "says",
     "calls": 3,
-    "seconds": 1.8
+    "seconds": 1.3
    },
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 0
+    "seconds": 1.1
    },
    "snaps": {
     "does": "says",
@@ -1282,22 +1299,22 @@
    "overloaded": {
     "does": "blank",
     "calls": 3,
-    "seconds": 6.6
+    "seconds": 6.3
    },
    "money": {
     "does": "blank",
     "calls": 3,
-    "seconds": 6.9
+    "seconds": 6.8
    },
    "key": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.6
+    "seconds": 0.5
    },
    "page": {
     "does": "blank",
     "calls": 3,
-    "seconds": 7
+    "seconds": 6.7
    },
    "gone": {
     "does": "blank",
@@ -1307,32 +1324,32 @@
    "cut": {
     "does": "half",
     "calls": 1,
-    "seconds": 1.2
+    "seconds": 1.1
    },
    "snaps": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.9
+    "seconds": 1
    },
    "inside": {
     "does": "half",
     "calls": 1,
-    "seconds": 1.5
+    "seconds": 0.9
    },
    "limit": {
     "does": "half",
     "calls": 1,
-    "seconds": 1.4
+    "seconds": 1
    },
    "refuses": {
     "does": "says",
     "calls": 1,
-    "seconds": 0.8
+    "seconds": 0.5
    },
    "empty": {
     "does": "blank",
     "calls": 1,
-    "seconds": 0.8
+    "seconds": 0.4
    },
    "long": {
     "does": "blank",

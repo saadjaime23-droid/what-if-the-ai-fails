@@ -63,7 +63,7 @@ La IA de mentira se queda ahí, teniendo ese día, mientras usas tu app en el na
 
 ### En tus pruebas
 
-Termina con 1 cuando alguien se quedaría sin saber, así que puede vivir en tu CI. `--patience 10` son los segundos que te parecen aceptables, y `--only cut,limit,silent` escoge los días.
+Termina con 1 cuando alguien se quedaría sin saber, o vería tu clave o tu código, así que puede vivir en tu CI. `--patience 10` son los segundos que te parecen aceptables, y `--only cut,limit,silent` escoge los días.
 
 ## Qué hace cada librería por sí sola
 
@@ -76,7 +76,7 @@ Medido con las librerías reales, usadas como en su primer ejemplo, en una compu
 | OpenAI (responses), JavaScript 7.83.0 | error, 3 llamadas | **15 min** | **5 min** | **media, sin error** | **media, sin error** | **la IA sigue** |
 | Anthropic, JavaScript 1.25.0 | error, 3 llamadas | **15 min** | **5 min** | **media, sin error** | **media, sin error** | **la IA sigue** |
 | Vercel AI SDK (`textStream`), JavaScript 7.1.23 | **nada, sin error** | **15 min** | **5 min** | **media, sin error** | **media, sin error** | **la IA sigue** |
-| LangChain, JavaScript 1.9.1 | **error, 7 llamadas, en 2 min** | **37 min** | **5 min** | **media, sin error** | **media, sin error** | **la IA sigue** |
+| LangChain, JavaScript 1.9.1 | **error, 7 llamadas, en 86 s** | **37 min** | **5 min** | **media, sin error** | **media, sin error** | **la IA sigue** |
 | Google, JavaScript 3.12.0 | error, 1 llamada | **más de 66 min** | **más de 66 min** | **media, sin error** | **media, sin error** | **la IA sigue** |
 | Ollama, JavaScript 0.6.4 | error, 1 llamada | **5 min** | **5 min** | error, 1 llamada | **media, sin error** | **la IA sigue** |
 | OpenAI, Python 3.77.0 | error, 3 llamadas | **30 min** | **10 min** | **media, sin error** | **media, sin error** | la IA se calla |
@@ -103,6 +103,20 @@ La tabla completa, con todos los días, está en [`measure/results.json`](measur
 [`cures/`](cures) tiene un archivo para cada librería: [OpenAI](cures/openai.js), [Anthropic](cures/anthropic.js), [Vercel AI SDK](cures/vercel.js), [LangChain](cures/langchain.js), [Google](cures/google.js) y [Ollama](cures/ollama.js) para JavaScript, y [OpenAI](cures/openai.py), [Anthropic](cures/anthropic.py), [LangChain](cures/langchain.py), [Google](cures/google.py), [Ollama](cures/ollama.py) y [LiteLLM](cures/litellm.py) para Python. Cada uno decide cuánto es demasiado, se fija en cómo termina la respuesta y calla a la IA cuando la persona se va. Pasan todos los días con la librería real.
 
 El reporte te dice cuál es la tuya, y `--cure` la imprime.
+
+`answer` lanza un error cuando la respuesta no está completa. Lo que lee la persona lo decides tú. En Python, cada archivo trae `told`, que ya lo hace. En JavaScript:
+
+```js
+const gone = new AbortController();
+res.on('close', () => gone.abort());
+try {
+  await answer(messages, (text) => res.write(text), gone.signal);
+} catch (error) {
+  console.error(error);
+  res.write('\n\nLa respuesta no está completa. Intenta otra vez.');
+}
+res.end();
+```
 
 ## Qué no hace
 

@@ -3,7 +3,7 @@ import { ask, words } from './ask.js';
 import { DAYS } from './days.js';
 import { judge } from './judge.js';
 import { whoIs } from './people.js';
-import { execute, kill, ready, start, surroundings } from './run.js';
+import { alive, execute, kill, ready, start, surroundings } from './run.js';
 import { reached } from './words.js';
 
 export { DAYS, judge, open, whoIs };
@@ -14,8 +14,8 @@ const rest = (ms) => new Promise((done) => setTimeout(done, ms));
  * request: { url, method, headers, body }, or command: a program to run each time. startWith: how to start the app, if this has to do it.
  * Returns { good, days, after, who, … }. onDay(day, result) is called when one ends.
  */
-export async function investigate({ request = null, command = null, startWith = null, port = 4141, host, patience = 30000, only = null, cwd, env = process.env }, { onStep = () => {}, onDay = () => {} } = {}) {
-  const ai = await open({ port: startWith || command ? port ?? 0 : port, host }), around = surroundings(ai.url, env); let app = null, log = '';
+export async function investigate({ request = null, command = null, startWith = null, port = startWith || command ? 0 : 4141, host, patience = 30000, only = null, cwd, env = process.env }, { onStep = () => {}, onDay = () => {} } = {}) {
+  const ai = await open({ port, host }), around = surroundings(ai.url, env); let app = null, log = '';
   const wake = async () => {
     app = start(startWith, { env: around, cwd }); app.stdout.on('data', (piece) => { log = (log + piece).slice(-4000); }); app.stderr.on('data', (piece) => { log = (log + piece).slice(-4000); });
     if (!await ready(request.url, app, 90000)) throw Object.assign(new Error(`The app did not start: nobody listens at ${new URL(request.url).host}.`), { code: 'START', log });
@@ -41,12 +41,15 @@ export async function investigate({ request = null, command = null, startWith = 
         ai.today('leaves'); const already = (text) => reached(words(text)) >= 1; let timer; seen = await Promise.race([ask(request, { patience: 1500, leave: already }), new Promise((done) => { timer = setTimeout(done, 2000, { end: 'left', text: '' }); })]); clearTimeout(timer);
         calls = ai.calls; const until = Date.now() + 2500; while (Date.now() < until && calls.some((call) => call.left === null)) await rest(50);
       } else ({ seen, calls } = await once(day.key));
-      const result = judge({ day: day.key, good: good.seen, seen, calls, command: Boolean(command) }); base.days.push(result); onDay(day, result);
+      const result = judge({ day: day.key, good: good.seen, seen, calls, command: Boolean(command) });
+      // The connection broke. Was it only that, or did the whole app go down with it?
+      if (!command && result.verdict === 'breaks' && !await alive(request.url)) Object.assign(result, { verdict: 'dies', fine: false });
+      base.days.push(result); onDay(day, result);
       if (!command && result.verdict === 'waits') await ai.rest(day.key === 'silent' ? 300 : 2600);
       if (result.verdict === 'dies') { if (startWith) { kill(app); await wake(); } else { gone = true; for (let i = 0; i < 20 && gone; i++) { await rest(500); gone = (await ask(request, { patience: 3000 })).end === 'refused'; } if (gone) break; } }
     }
     if (!command && !gone) { onStep('after'); const { seen, calls } = await once('fine', { patience: Math.max(patience, 60000) }); base.after = { well: seen.end === 'end' && seen.status < 400 && calls.length > 0 && reached(words(seen.text)) >= reached(base.good.words), status: seen.status, end: seen.end, calls: calls.length }; }
     const bad = base.days.filter((day) => day.fine === false), weak = base.days.filter((day) => day.fine !== false && (day.leak || day.calls > 4 || day.ms > 12000));
-    return { ...base, gone, verdict: bad.length || (base.after && !base.after.well) ? 'fails' : weak.length ? 'nearly' : 'holds' };
+    return { ...base, gone, verdict: bad.length || (base.after && !base.after.well) || base.days.some(({ leak }) => ['key', 'code'].includes(leak)) ? 'fails' : weak.length ? 'nearly' : 'holds' };
   } finally { if (app) kill(app); await ai.close(); }
 }

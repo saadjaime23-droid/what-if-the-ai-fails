@@ -1,6 +1,6 @@
 
   [1mhttp://localhost:3000/api/chat[0m
-  [2mIt talks to gpt-5-mini with the OpenAI library for JavaScript.[0m
+  [2mIt talks to gpt-6.1-terra with the OpenAI library for JavaScript.[0m
 
   [31m✗[0m [1m7 of 16 bad days fall on the person who asks[0m
 

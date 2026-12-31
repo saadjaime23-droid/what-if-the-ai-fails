@@ -22,6 +22,8 @@ export function tell(day, { command, streams } = {}) {
     case 'dies': return 'The whole app went down.';
     case 'stops': return 'It told the AI to stop writing.';
     case 'keeps': return streams === false ? 'The AI did the whole work for nobody.' : 'The AI wrote until the end, for nobody.';
+    case 'early': return 'It answered before the person could leave.';
+    case 'other': return `It said: “${quote}”. Is that enough for the person to know? I cannot tell.`;
     case 'nobody': return 'It did not ask the AI. Maybe it had the answer saved.';
     default: return `It answered${status ? ` with status ${status}` : ''}, as on a good day. I cannot see the words of the AI in there.`;
   }
@@ -51,7 +53,7 @@ export function advice({ days, after, who }) {
   if (days.some((day) => day.leak)) add('leak', 'Keep the error for yourself', 'Write it in your log. To the person, say a sentence of your own.');
   if (days.some((day) => day.calls > 4) || days.some((day) => day.ms > 12000 && day.verdict === 'says')) add('insists', 'Let only one layer try again', 'When the AI is down, each try makes the person wait more, and some of them are charged. Leave one or two tries in the library, and none above it.');
   if (with_('keeps')) add('keeps', 'When the person leaves, stop the AI', python ? 'Close the stream when the person hangs up. If you do not, you pay for words that nobody reads.' : 'Give the signal of the request to the library. If you do not, you pay for words that nobody reads.');
-  if (days.some((day) => day.day === 'busy' && ['says', 'breaks'].includes(day.verdict))) add('busy', 'Try again once', 'The commonest problem of all lasts a second. The header retry-after says how long.');
+  if (days.some((day) => day.day === 'busy' && ['says', 'breaks'].includes(day.verdict))) add('busy', 'Try again once', 'The most common failure of all lasts a second. The header retry-after says how long.');
   if (after && !after.well) add('after', 'It did not come back', `The AI was well again, and the app was not${after.status ? ` (status ${after.status})` : ''}. Something stayed broken after one of these days.`);
   return list;
 }
@@ -69,7 +71,8 @@ export function terminal(found, { color = true, width = 88, code = false } = {})
   const { days, who, command } = found, talks = who?.name ?? (who?.agent ? `a program that calls itself “${who.agent.slice(0, 40)}”` : 'a program that does not say its name');
   out.push(`  ${bold(command ?? found.url)}`, `  ${dim(wrap(`It talks to ${found.models.join(' and ') || found.door} with ${talks}${found.good.calls > 1 ? `. One question makes ${found.good.calls} calls` : ''}.`, room, '  '))}`, '');
   const bad = days.filter((day) => day.fine === false), known = days.filter((day) => day.fine !== null);
-  out.push(bad.length ? `  ${red('✗')} ${bold(`${bad.length} of ${days.length} bad days fall on the person who asks`)}` : `  ${green('✓')} ${bold(known.length ? 'It holds. On every bad day, the person knows what is happening' : 'It answers')}`, '');
+  const shows = days.some(({ leak }) => ['key', 'code'].includes(leak));
+  out.push(bad.length ? `  ${red('✗')} ${bold(`${bad.length} of ${days.length} bad days fall on the person who asks`)}` : shows ? `  ${red('✗')} ${bold('The person always knows what is happening, and also sees your key or your code')}` : found.verdict === 'nearly' ? `  ${yellow('!')} ${bold('The person always knows what is happening. Look at the yellow lines')}` : `  ${green('✓')} ${bold(known.length ? 'It holds. On every bad day, the person knows what is happening' : 'It answers')}`, '');
   const wide = Math.max(...DAYS.map((day) => day.name.length)) + 2;
   for (const day of days) {
     const more = extras(day), mark = day.fine === false ? red('✗') : day.fine === null ? dim('?') : more.length ? yellow('!') : green('✓'), told = tell(day, found);

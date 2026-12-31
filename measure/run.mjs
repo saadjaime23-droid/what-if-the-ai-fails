@@ -36,7 +36,7 @@ async function leaving({ name, js }, port) {
 }
 const version = async ({ library, js }) => (js ? JSON.parse(fs.readFileSync(new URL(`node_modules/${library}/package.json`, here), 'utf8')).version : (await execute(`${python} -c "import importlib.metadata as m; print(m.version('${library}'))"`, { env: process.env, patience: 30000 })).text.trim());
 
-const results = { ...old }; let port = 42100, wrong = 0;
+const results = { ...old }; let port = Number(process.env.FIRST_PORT ?? 42100), wrong = 0;
 await Promise.all(list.map(async (each, turn) => {
   const { key, name, js } = each, id = name.replace('-', '_'), command = js ? `node apps.mjs ${name}` : `${python} apps.py ${id}`, before = old[key] ?? { days: {} }, mine = port++;
   await new Promise((done) => setTimeout(done, turn * 400));

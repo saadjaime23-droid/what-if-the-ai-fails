@@ -1,16 +1,16 @@
 import { openai } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 
-const PATIENCE = 20_000;
+const PATIENCE = 12_000; // For each silence. A model that thinks for long needs more.
 
 /** show(text) gets the words. signal is the one of the request: request.signal, or an AbortController that you abort when the page closes. */
-export async function answer(messages, show, signal, model = openai('gpt-5-mini')) {
+export async function answer(messages, show, signal, model = openai('gpt-6.1-terra')) {
   const silence = new AbortController();
   let alarm = setTimeout(() => silence.abort(), PATIENCE), why = null, text = ''; // It never answers. (timeout.firstChunkMs begins to count when the AI has already answered.)
   const { stream } = streamText({
     model, messages,
     maxRetries: 1, // It is down.
-    abortSignal: AbortSignal.any([signal, silence.signal]), // The person leaves.
+    abortSignal: AbortSignal.any([signal, silence.signal].filter(Boolean)), // The person leaves.
     onError: () => {}, // By itself it writes the error in the console.
   });
   try {

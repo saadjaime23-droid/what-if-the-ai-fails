@@ -4,6 +4,8 @@ import { COMPLAINTS, chop, doorOf } from './doors.js';
 import { HALF, PIECES } from './words.js';
 
 const ERROR_PAGE = `<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n</body>\r\n</html>\r\n`;
+// The number of the request. The libraries read it, each one with its name.
+const NUMBER = { 'x-request-id': 'req_pretend', 'request-id': 'req_pretend' };
 const wait = (ms, signal) => new Promise((done) => { const timer = setTimeout(done, ms); signal?.addEventListener('abort', () => { clearTimeout(timer); done(); }, { once: true }); });
 
 /** What there is to say today: the whole answer or the half of it, as prose or in the shape that they asked for. */
@@ -18,12 +20,13 @@ function plan(door, body, ending) {
  * Everything that it needs to know about who asks is in the headers: which library, which attempt, how long it is ready to wait.
  */
 export async function open({ port = 0, host = '127.0.0.1' } = {}) {
-  let day = 'fine', pace = 4, calls = [], strange = [], over = new AbortController();
+  let day = 'fine', pace = 4, serving = false, calls = [], strange = [], over = new AbortController();
   const server = http.createServer(async (request, answer) => {
-    const path = decodeURI(new URL(request.url, 'http://ai').pathname).replace(/\/+$/, ''), chunks = [];
+    let path; try { path = decodeURI(new URL(request.url, 'http://ai').pathname).replace(/\/+$/, ''); } catch { answer.writeHead(400).end(); return; }
+    const chunks = [];
     try { for await (const chunk of request) chunks.push(chunk); } catch { return; }
     let body = {}; try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { /* Not for us. */ }
-    const reply = (status, data, headers = {}) => { const text = typeof data === 'string' ? data : JSON.stringify(data); answer.writeHead(status, { 'Content-Type': typeof data === 'string' ? 'text/html' : 'application/json', 'Content-Length': Buffer.byteLength(text), ...headers }); answer.end(text); };
+    const reply = (status, data, headers = {}) => { const text = typeof data === 'string' ? data : JSON.stringify(data); answer.writeHead(status, { 'Content-Type': typeof data === 'string' ? 'text/html' : 'application/json', 'Content-Length': Buffer.byteLength(text), ...NUMBER, ...headers }); answer.end(text); };
     const door = request.method === 'POST' ? doorOf(path) : null;
     if (!door) return small(request, path, body, reply, strange);
 
@@ -34,9 +37,9 @@ export async function open({ port = 0, host = '127.0.0.1' } = {}) {
     const complain = (kind, headers) => { const [status, data] = COMPLAINTS[kind][family]; reply(status, data, headers); };
     // The day ends. Whoever is still waiting gets a complaint that no library answers with another try.
     signal.addEventListener('abort', () => (answer.headersSent ? answer.destroy() : complain('long')), { once: true });
-    if (today === 'rest') return complain('long');
+    if (today === 'rest') return complain('long', { 'x-should-retry': 'false' });
 
-    if (today === 'busy' && turn === 1) return complain('busy', family === 'gemini' ? {} : { 'retry-after': '1' });
+    if (today === 'busy' && (turn === 1 || (serving && turn % 2))) return complain('busy', family === 'gemini' ? {} : { 'retry-after': '1' });
     if (today === 'overloaded' || today === 'money' || today === 'key' || today === 'long') return complain(today);
     if (today === 'page') return reply(502, ERROR_PAGE);
     if (today === 'gone') return request.socket.destroy();
@@ -46,7 +49,7 @@ export async function open({ port = 0, host = '127.0.0.1' } = {}) {
     call.shaped = what.shaped;
     if (call.streams) {
       const pieces = door.pieces(what, body, path); call.of = pieces.length;
-      answer.writeHead(200, { 'Content-Type': door.type, 'Cache-Control': 'no-cache' });
+      answer.writeHead(200, { 'Content-Type': door.type, 'Cache-Control': 'no-cache', ...NUMBER });
       for (const piece of pieces) { if (gone.signal.aborted || signal.aborted) return; answer.write(piece); call.sent++; await wait(today === 'leaves' ? 120 : pace, gone.signal); }
       if (gone.signal.aborted) return;
       if (today === 'stalls') return;
@@ -69,7 +72,7 @@ export async function open({ port = 0, host = '127.0.0.1' } = {}) {
   return {
     port: server.address().port, url: `http://${host.includes(':') ? `[${host}]` : host}:${server.address().port}`,
     get calls() { return calls; }, get strange() { return strange; },
-    today(next = 'fine', speed = 4) { over.abort(); over = new AbortController(); day = next; pace = speed; calls = []; strange = []; },
+    today(next = 'fine', speed = 4, serve = false) { serving = serve; over.abort(); over = new AbortController(); day = next; pace = speed; calls = []; strange = []; },
     /** Between two days: the tries that are left from the last one end here, and do not count as calls of the next one. */
     async rest(ms) { this.today('rest'); await wait(ms); },
     close() { over.abort(); server.closeAllConnections(); return new Promise((done) => server.close(done)); },
