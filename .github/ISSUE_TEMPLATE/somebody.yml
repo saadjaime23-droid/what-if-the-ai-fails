@@ -1,0 +1,16 @@
+name: A library or a provider is missing
+description: Something that the pretend AI cannot imitate yet, or a library without a cure
+body:
+  - type: input
+    attributes:
+      label: Which one?
+      placeholder: The library … for …
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How does your app talk to it?
+      description: The few lines that ask, and the variable or the option where its address goes.
+      render: text
+    validations:
+      required: true

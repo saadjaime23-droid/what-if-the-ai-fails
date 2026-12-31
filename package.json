@@ -1,0 +1,20 @@
+{
+  "name": "what-if-the-ai-fails",
+  "version": "1.0.0",
+  "description": "What do people see when the AI behind your app fails? Takes its place, breaks in 16 ways, and shows who is left waiting, who reads half an answer, and how to fix it.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "what-if-the-ai-fails": "bin/what-if-the-ai-fails.js" },
+  "files": ["bin", "src", "cures"],
+  "engines": { "node": ">=20.3" },
+  "scripts": {
+    "test": "node --test test/ai.test.js test/judge.test.js test/apps.test.js test/cli.test.js",
+    "docs": "node scripts/docs.js",
+    "build": "node scripts/build.js"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/saadjaime23-droid/what-if-the-ai-fails.git" },
+  "homepage": "https://saadjaime23-droid.github.io/what-if-the-ai-fails/",
+  "keywords": ["llm", "ai", "chaos-engineering", "fault-injection", "resilience", "testing", "openai", "anthropic", "ollama", "gemini", "vercel-ai-sdk", "langchain", "timeout", "retry", "streaming", "cli"],
+  "author": "Jaime Saad",
+  "license": "MIT"
+}

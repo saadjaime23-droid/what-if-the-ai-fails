@@ -1,0 +1,16 @@
+name: It was wrong
+description: It says that people do not know what happens and they do, or the other way around
+body:
+  - type: textarea
+    attributes:
+      label: What it said
+      description: The output with --json helps the most. Take out the addresses and anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What does your app answer on that day?
+      description: You can see it with --serve and the name of the day, and asking your app by hand.
+    validations:
+      required: true

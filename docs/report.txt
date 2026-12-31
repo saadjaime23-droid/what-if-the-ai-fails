@@ -1,0 +1,66 @@
+
+  [1mhttp://localhost:3000/api/chat[0m
+  [2mIt talks to gpt-5-mini with the OpenAI library for JavaScript.[0m
+
+  [31m✗[0m [1m7 of 16 bad days fall on the person who asks[0m
+
+  [32m✓[0m Too many requests, once   [2mIt tried again, and nobody noticed.[0m
+  [33m![0m It is down                [2mIt said so: “503 The engine is currently overloaded.
+                              (organization org-YOURACCOUNT)”[0m
+                              [33mThe person saw the message of the provider, with the
+                              number of your account.[0m
+  [33m![0m There is no money left    [2mIt said so: “429 You exceeded your current quota.
+                              (organization org-YOURACCOUNT)”[0m
+                              [33mThe person saw the message of the provider, with the
+                              number of your account.[0m
+  [33m![0m The key does not work     [2mIt said so: “401 Incorrect API key provided:
+                              sk-proj-****YOURKEY. (organization org-YOURACCOUNT)”[0m
+                              [33mThe person saw the end of your API key.[0m
+  [32m✓[0m An error page             [2mIt said so: “502 502 Bad Gateway 502 Bad Gateway”[0m
+  [32m✓[0m It hangs up               [2mIt said so: “Connection error.”[0m
+  [31m✗[0m It never answers          After 30 s the person was still waiting.
+  [31m✗[0m It stops in the middle    After 30 s the person was still waiting.
+  [31m✗[0m The answer ends too soon  Half of the answer, and nothing says that there was
+                              more.
+  [32m✓[0m The line breaks           [2mHalf of the answer came, and then it said that something
+                              went wrong.[0m
+  [33m![0m An error in the middle    [2mHalf of the answer, and then: “The server had an error
+                              while processing your request (organization
+                              org-YOURACCOUNT).”[0m
+                              [33mThe person saw the message of the provider, with the
+                              number of your account.[0m
+  [31m✗[0m It runs out of room       Half of the answer, and nothing says that there was
+                              more.
+  [31m✗[0m It says no                An empty answer, as if it were a good one.
+  [31m✗[0m It says nothing           An empty answer, as if it were a good one.
+  [33m![0m The text is too long      [2mIt said so: “400 This model's maximum context length is
+                              128000 tokens. (organization org-YOURACCOUNT)”[0m
+                              [33mThe person saw the message of the provider, with the
+                              number of your account.[0m
+  [31m✗[0m The person leaves         The AI wrote until the end, for nobody.
+
+  [1mWhat to do[0m
+
+  Decide how long is too long
+  [2mBy itself, the OpenAI library for JavaScript waits about 15 minutes, and 5 minutes
+  if the silence is in the middle. Nobody stays that long. The timeout of a library
+  usually ends with the first byte, so the silence in the middle needs its own alarm.[0m
+
+  Look at how the answer ends
+  [2mAn answer is whole only when the AI says that it finished: stop, end_turn, STOP or
+  response.completed. If it says anything else, or nothing, or there are no words,
+  tell the person and offer to try again.[0m
+
+  Keep the error for yourself
+  [2mWrite it in your log. To the person, say a sentence of your own.[0m
+
+  When the person leaves, stop the AI
+  [2mGive the signal of the request to the library. If you do not, you pay for words that
+  nobody reads.[0m
+
+  [1mThe cure[0m
+  One file with all of it, for the OpenAI library for JavaScript, tried on each of
+  these days:
+  https://github.com/saadjaime23-droid/what-if-the-ai-fails/blob/main/cures/openai.js
+  [2mTo see it here, add --cure.[0m
+

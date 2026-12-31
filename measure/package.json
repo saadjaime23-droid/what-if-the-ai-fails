@@ -1,0 +1,7 @@
+{
+  "name": "measure",
+  "private": true,
+  "type": "module",
+  "description": "The real libraries, to see what they do when the AI fails",
+  "dependencies": { "@ai-sdk/openai": "*", "@anthropic-ai/sdk": "*", "@google/genai": "*", "@langchain/core": "*", "@langchain/openai": "*", "ai": "*", "ollama": "*", "openai": "*", "zod": "*" }
+}
